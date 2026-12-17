@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud Security Incident Response Runbook with Automated Alerting">
+  <title>CloudShield | Incident Response Center</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◆</span><span>CloudShield</span></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+    <a class="nav" href="#incidents">◉ <span>Incident response</span></a>
+    <a class="nav" href="#playbooks">⚙ <span>Playbooks</span></a>
+    <a class="nav" href="#security">◇ <span>Security posture</span></a>
+    <div class="side-bottom">
+      <div class="demo-pill"><span class="pulse"></span> DEMO ENVIRONMENT</div>
+      <small>College project prototype<br>Cloud Security Runbook</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">SECURITY OPERATIONS / CLOUD</div><h1>Incident Response Center</h1></div>
+      <div class="top-right"><span class="status"><i></i> Simulation mode</span><div class="avatar">CS</div></div>
+    </header>
+
+    <section id="overview" class="hero">
+      <div>
+        <div class="eyebrow light">CLOUD SECURITY • INCIDENT RESPONSE</div>
+        <h2>See threats.<br><em>Respond with confidence.</em></h2>
+        <p>A simulated AWS security operations dashboard demonstrating incident detection, response procedures and automated remediation playbooks.</p>
+        <a class="primary-btn" href="#incidents">Explore response runbook <b>→</b></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="shield">✓</div><span class="orb-dot dot-a"></span><span class="orb-dot dot-b"></span><span class="orb-dot dot-c"></span>
+        <div class="art-caption">PROTECTED WORKLOAD<br><strong>SECURITY FIRST</strong></div>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <article class="metric"><div class="metric-top"><span>DETECTION SOURCES</span><b>⌁</b></div><strong>03</strong><small>CloudTrail · EventBridge · Logs</small></article>
+      <article class="metric"><div class="metric-top"><span>RESPONSE PLAYBOOKS</span><b>⚙</b></div><strong>02</strong><small>S3 and security group controls</small></article>
+      <article class="metric"><div class="metric-top"><span>RESPONSE PHASES</span><b>◎</b></div><strong>05</strong><small>NIST-aligned lifecycle</small></article>
+      <article class="metric"><div class="metric-top"><span>ENVIRONMENT</span><b>◈</b></div><strong class="metric-demo">DEMO</strong><small>Not connected to a live AWS account</small></article>
+    </section>
+
+    <section id="incidents" class="section">
+      <div class="section-head"><div><div class="eyebrow">RESPONSE FRAMEWORK</div><h2>Incident response lifecycle</h2></div><span class="tag">5 PHASES</span></div>
+      <div class="phase-grid">
+        <article class="phase"><span class="phase-no">01</span><div class="phase-icon">⌕</div><h3>Detection</h3><p>Identify suspicious API activity through audit events and monitoring signals.</p></article>
+        <article class="phase"><span class="phase-no">02</span><div class="phase-icon">⌁</div><h3>Analysis</h3><p>Review the affected resource, principal, event details and potential impact.</p></article>
+        <article class="phase"><span class="phase-no">03</span><div class="phase-icon">⊘</div><h3>Containment</h3><p>Limit exposure by blocking public access and restricting risky network rules.</p></article>
+        <article class="phase"><span class="phase-no">04</span><div class="phase-icon">✳</div><h3>Eradication</h3><p>Remove unauthorized policies, permissions and unsafe configurations.</p></article>
+        <article class="phase"><span class="phase-no">05</span><div class="phase-icon">↻</div><h3>Recovery</h3><p>Validate controls, restore approved access and document lessons learned.</p></article>
+      </div>
+    </section>
+
+    <section id="playbooks" class="section">
+      <div class="section-head"><div><div class="eyebrow">AUTOMATED RESPONSE</div><h2>Remediation playbooks</h2></div><span class="tag green-tag">INTERACTIVE DEMO</span></div>
+      <div class="playbook-grid">
+        <article class="playbook">
+          <div class="playbook-head"><div class="play-icon">▣</div><span class="severity">HIGH PRIORITY</span></div>
+          <h3>Public S3 bucket exposure</h3>
+          <p>Simulates enabling all four S3 Block Public Access settings when suspicious bucket policy or ACL activity is detected.</p>
+          <div class="code-line">Trigger <b>PutBucketPolicy / PutBucketAcl</b></div>
+          <button class="run-btn" data-action="s3">Run S3 remediation demo <span>→</span></button>
+        </article>
+        <article class="playbook">
+          <div class="playbook-head"><div class="play-icon purple">⌗</div><span class="severity">HIGH PRIORITY</span></div>
+          <h3>Overly permissive security group</h3>
+          <p>Simulates identifying and removing unrestricted inbound rules such as 0.0.0.0/0 or ::/0.</p>
+          <div class="code-line">Trigger <b>AuthorizeSecurityGroupIngress</b></div>
+          <button class="run-btn" data-action="sg">Run security group demo <span>→</span></button>
+        </article>
+      </div>
+      <div id="demo-result" class="result hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="security" class="section bottom-grid">
+      <div class="panel">
+        <div class="eyebrow">CORE PRINCIPLES</div><h2>CIA security triad</h2>
+        <div class="cia-row"><span class="cia-letter">C</span><div><b>Confidentiality</b><small>Only authorized users can access information.</small></div></div>
+        <div class="cia-row"><span class="cia-letter">I</span><div><b>Integrity</b><small>Data remains accurate and protected from unauthorized changes.</small></div></div>
+        <div class="cia-row"><span class="cia-letter">A</span><div><b>Availability</b><small>Systems and data remain accessible when needed.</small></div></div>
+      </div>
+      <div class="panel manual">
+        <div class="eyebrow">WHEN AUTOMATION FAILS</div><h2>Manual response checklist</h2>
+        <label><input type="checkbox"> Verify the affected resource and event in audit logs.</label>
+        <label><input type="checkbox"> Enable S3 Block Public Access where appropriate.</label>
+        <label><input type="checkbox"> Review and remove unauthorized inbound rules.</label>
+        <label><input type="checkbox"> Notify the security owner and preserve evidence.</label>
+        <label><input type="checkbox"> Validate recovery and document the incident.</label>
+      </div>
+    </section>
+
+    <footer><div class="brand"><span class="brand-mark">◆</span><span>CloudShield</span></div><p>Educational prototype · Cloud Security Incident Response Runbook</p><span class="footer-note">SIMULATED DATA • NO LIVE AWS CONNECTION</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
